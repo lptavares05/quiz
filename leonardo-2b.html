@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz 2B - Leonardo</title><style>
+:root{--bg:#FDFDFA;--green:#2F904D;--green-d:#1f6b37;--yellow:#F8F5BE;--light:#E6F4EA;--muted:#6b6b6b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Poppins,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1d;counter-reset:score answered}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tag{font-size:11px;letter-spacing:.06em;color:var(--green-d);font-weight:700}
+.lt{background:var(--green);color:#fff;font-weight:800;border-radius:8px;padding:4px 8px;font-size:13px}
+h1{font-size:24px;margin:6px 0 4px}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e6e6e0;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.num,.sec{display:inline-block;background:var(--light);color:var(--green-d);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+.q{font-size:17px;line-height:1.45;margin:10px 0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid #e3e3dc;border-radius:12px;padding:12px;min-height:48px;font-size:16px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--green)}
+.fb{display:none;margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.fb.yes{background:var(--light)}.fb.no{background:#fdecea}
+.card:has(.ok input:checked) .fb.yes{display:block}
+.card:has(.no input:checked) .fb.no{display:block}
+.card:has(input:checked) .opt{pointer-events:none}
+.card:has(input:checked) .ok{border-color:var(--green);background:var(--light)}
+.no:has(input:checked){border-color:var(--red);background:#fdecea}
+.opt input:checked{counter-increment:answered}
+.ok input:checked{counter-increment:score answered}
+.score{font-size:40px;font-weight:800;text-align:center;color:var(--green-d);margin:8px 0 0}
+.score::before{content:counter(score) "/12"}
+.done{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 14px}
+.done::before{content:"Você respondeu " counter(answered) " de 12"}
+.tip{background:var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0;line-height:1.5}
+.ask{font-size:16px;font-weight:600;margin:16px 0 4px}.inst{font-size:13px;color:var(--muted);margin:0 0 10px}
+.btns{display:grid;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font-size:17px;font-weight:600;padding:14px;border-radius:12px;border:0;background:var(--green);color:#fff;min-height:52px}
+.js-only{display:none}.js .js-only{display:block}.js .nojs{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+</style></head>
+<body><form class="wrap" onsubmit="return false">
+<header><span class="tag">ROADMAP B1 · 2B · MEMORIES</span><span class="lt">LT</span></header>
+<h1>Hi, Leonardo! Let's review.</h1>
+<p class="sub">Quiz da aula de sábado: used to e as expressões de memória (remind me of, makes me think of, I'll never forget). As duas últimas são revisão das lições 2A e 1B.</p>
+<section class="card" data-id="Q1" data-tag="remind x remember">
+<span class="num">Q1</span>
+<p class="q">This song ___ me of the summer of 2013.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q0" value="0" data-ok="0"><span>remembers</span></label><label class="opt ok"><input type="radio" name="q0" value="1" data-ok="1"><span>reminds</span></label><label class="opt no"><input type="radio" name="q0" value="2" data-ok="0"><span>remind</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Algo ou alguém faz você lembrar: remind(s) me of. Remember é você mesmo quem lembra: I remember that summer.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: reminds. Algo ou alguém faz você lembrar: remind(s) me of. Remember é você mesmo quem lembra: I remember that summer.</div>
+</section>
+<section class="card" data-id="Q2" data-tag="makes me think of">
+<span class="num">Q2</span>
+<p class="q">The smell of newly cut grass always makes me ___ my childhood.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q1" value="0" data-ok="1"><span>think of</span></label><label class="opt no"><input type="radio" name="q1" value="1" data-ok="0"><span>to think of</span></label><label class="opt no"><input type="radio" name="q1" value="2" data-ok="0"><span>thinking in</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Make + pessoa + verbo sem to: makes me think. E é think of, não think in.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: think of. Make + pessoa + verbo sem to: makes me think. E é think of, não think in.</div>
+</section>
+<section class="card" data-id="Q3" data-tag="used to: afirmativa">
+<span class="num">Q3</span>
+<p class="q">My grandmother ___ roast chicken for the family every Sunday, but now she doesn't cook much.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q2" value="0" data-ok="0"><span>use to cook</span></label><label class="opt no"><input type="radio" name="q2" value="1" data-ok="0"><span>was used to cook</span></label><label class="opt ok"><input type="radio" name="q2" value="2" data-ok="1"><span>used to cook</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Hábito do passado que não acontece mais: used to + verbo na forma base.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: used to cook. Hábito do passado que não acontece mais: used to + verbo na forma base.</div>
+</section>
+<section class="card" data-id="Q4" data-tag="used to: negativa">
+<span class="num">Q4</span>
+<p class="q">I ___ Chinese food, but I love it now.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q3" value="0" data-ok="0"><span>didn&#x27;t used to like</span></label><label class="opt ok"><input type="radio" name="q3" value="1" data-ok="1"><span>didn&#x27;t use to like</span></label><label class="opt no"><input type="radio" name="q3" value="2" data-ok="0"><span>don&#x27;t use to like</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> O didn&#x27;t já marca o passado, então o d de used cai: didn&#x27;t use to like.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: didn&#x27;t use to like. O didn&#x27;t já marca o passado, então o d de used cai: didn&#x27;t use to like.</div>
+</section>
+<section class="card" data-id="Q5" data-tag="used to: pergunta">
+<span class="num">Q5</span>
+<p class="q">___ play computer games when you were younger?</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q4" value="0" data-ok="1"><span>Did you use to</span></label><label class="opt no"><input type="radio" name="q4" value="1" data-ok="0"><span>Did you used to</span></label><label class="opt no"><input type="radio" name="q4" value="2" data-ok="0"><span>Do you use to</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Com did na pergunta, use fica sem o d: Did you use to...?</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: Did you use to. Com did na pergunta, use fica sem o d: Did you use to...?</div>
+</section>
+<section class="card" data-id="Q6" data-tag="hábito x evento único">
+<span class="num">Q6</span>
+<p class="q">We ___ to Malaysia in 2015. It was our only trip there.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q5" value="0" data-ok="0"><span>used to go</span></label><label class="opt no"><input type="radio" name="q5" value="1" data-ok="0"><span>use to go</span></label><label class="opt ok"><input type="radio" name="q5" value="2" data-ok="1"><span>went</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Aconteceu uma vez só: past simple (went). Used to é pra hábito ou situação que durou.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: went. Aconteceu uma vez só: past simple (went). Used to é pra hábito ou situação que durou.</div>
+</section>
+<section class="card" data-id="Q7" data-tag="there used to be">
+<span class="num">Q7</span>
+<p class="q">___ a park here, but now it's an office building.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q6" value="0" data-ok="0"><span>There used to have</span></label><label class="opt ok"><input type="radio" name="q6" value="1" data-ok="1"><span>There used to be</span></label><label class="opt no"><input type="radio" name="q6" value="2" data-ok="0"><span>It used to have</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> &#x27;Tinha um parque aqui&#x27; = There used to be a park. Existir em inglês é there + be, não have.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: There used to be. &#x27;Tinha um parque aqui&#x27; = There used to be a park. Existir em inglês é there + be, não have.</div>
+</section>
+<section class="card" data-id="Q8" data-tag="used to x usually">
+<span class="num">Q8</span>
+<p class="q">These days I'm always in a hurry, so I ___ breakfast in the car.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q7" value="0" data-ok="1"><span>usually have</span></label><label class="opt no"><input type="radio" name="q7" value="1" data-ok="0"><span>use to have</span></label><label class="opt no"><input type="radio" name="q7" value="2" data-ok="0"><span>used to have</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Used to só existe pro passado. Hábito de agora: usually + present simple.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: usually have. Used to só existe pro passado. Hábito de agora: usually + present simple.</div>
+</section>
+<section class="card" data-id="Q9" data-tag="make + adjetivo">
+<span class="num">Q9</span>
+<p class="q">The sound of birds singing in the morning ___.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q8" value="0" data-ok="0"><span>makes me to feel happy</span></label><label class="opt no"><input type="radio" name="q8" value="1" data-ok="0"><span>does me happy</span></label><label class="opt ok"><input type="radio" name="q8" value="2" data-ok="1"><span>makes me feel happy</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Makes me (feel) + adjetivo: makes me feel happy. Sem to, e com make, não do.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: makes me feel happy. Makes me (feel) + adjetivo: makes me feel happy. Sem to, e com make, não do.</div>
+</section>
+<section class="card" data-id="Q10" data-tag="never forget + -ing">
+<span class="num">Q10</span>
+<p class="q">I'll never forget ___ in Rome for the first time.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q9" value="0" data-ok="0"><span>to arrive</span></label><label class="opt ok"><input type="radio" name="q9" value="1" data-ok="1"><span>arriving</span></label><label class="opt no"><input type="radio" name="q9" value="2" data-ok="0"><span>arrive</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Pra falar da memória de algo que você viveu: never forget + -ing.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: arriving. Pra falar da memória de algo que você viveu: never forget + -ing.</div>
+</section>
+<section class="card" data-id="Q11" data-tag="past continuous">
+<span class="num">Q11 · revisão 2A</span>
+<p class="q">It ___ when we left the house, so we didn't take an umbrella.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q10" value="0" data-ok="1"><span>wasn&#x27;t raining</span></label><label class="opt no"><input type="radio" name="q10" value="1" data-ok="0"><span>didn&#x27;t raining</span></label><label class="opt no"><input type="radio" name="q10" value="2" data-ok="0"><span>wasn&#x27;t rain</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Cena em andamento no passado: was/were (not) + -ing.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: wasn&#x27;t raining. Cena em andamento no passado: was/were (not) + -ing.</div>
+</section>
+<section class="card" data-id="Q12" data-tag="combinado no futuro">
+<span class="num">Q12 · revisão 1B</span>
+<p class="q">We ___ Juan and Sara at 7:30 tonight. The table is already booked.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q11" value="0" data-ok="0"><span>will meeting</span></label><label class="opt no"><input type="radio" name="q11" value="1" data-ok="0"><span>meeting</span></label><label class="opt ok"><input type="radio" name="q11" value="2" data-ok="1"><span>&#x27;re meeting</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Compromisso já marcado: present continuous (am/is/are + -ing).</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: &#x27;re meeting. Compromisso já marcado: present continuous (am/is/are + -ing).</div>
+</section>
+<section class="card"><span class="sec">Your score</span>
+<p class="score"></p><p class="done"></p>
+<div class="tip"><b>Used to:</b> I used to play · I didn't <b>use</b> to play · Did you <b>use</b> to play? Só passado. Pra hábito de agora: I <b>usually</b> play.<br><b>Remind x remember:</b> it reminds me of... · I remember...<br><b>UK x US:</b> o livro é britânico. Lá aparecem <i>go on holiday</i>, <i>garden</i> e <i>office block</i>. No inglês americano: <i>go on vacation</i>, <i>yard</i> e <i>office building</i>.</div>
+<p class="ask">Manda o resultado pro teacher</p>
+<p class="inst js-only">Toque no botão: abre o WhatsApp com sua nota e as questões que você errou.</p>
+<a class="btn js-only" id="send" href="#">Enviar resultado</a>
+<p class="inst nojs">Toque numa opção, escreva sua nota e as questões que errou, e envie.</p>
+<div class="btns nojs"><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%202B%20%28B1%29%21%20Foi%20tranquilo.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi tranquilo</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%202B%20%28B1%29%21%20Foi%20mais%20ou%20menos.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi mais ou menos</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%202B%20%28B1%29%21%20Foi%20dif%C3%ADcil.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi difícil</a></div>
+</section>
+<footer>LT · English with Luan</footer>
+</form>
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('send').addEventListener('click',function(ev){
+  ev.preventDefault();
+  var cards=document.querySelectorAll('.card[data-id]'),ok=0,wrong=[],blank=[];
+  cards.forEach(function(c){var s=c.querySelector('input:checked');
+    if(!s){blank.push(c.dataset.id);return;}
+    if(s.dataset.ok==='1'){ok++;}else{wrong.push(c.dataset.id+' ('+c.dataset.tag+'; marquei "'+s.parentNode.innerText.trim()+'")');}});
+  var t='Teacher, fiz o quiz da 2B (B1)!\nNota: '+ok+'/12';
+  t+= wrong.length? '\nErrei: '+wrong.join(', ') : '\nNão errei nenhuma!';
+  if(blank.length) t+='\nNão respondi: '+blank.join(', ');
+  window.location.href='https://wa.me/5514996156525?text='+encodeURIComponent(t);
+});
+</script>
+</body></html>

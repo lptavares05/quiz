@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz 3A - Samuel</title><style>
+:root{--bg:#FDFDFA;--green:#2F904D;--green-d:#1f6b37;--yellow:#F8F5BE;--light:#E6F4EA;--muted:#6b6b6b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Poppins,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1d;counter-reset:score answered}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tag{font-size:11px;letter-spacing:.06em;color:var(--green-d);font-weight:700}
+.lt{background:var(--green);color:#fff;font-weight:800;border-radius:8px;padding:4px 8px;font-size:13px}
+h1{font-size:24px;margin:6px 0 4px}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e6e6e0;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.num,.sec{display:inline-block;background:var(--light);color:var(--green-d);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+.q{font-size:17px;line-height:1.45;margin:10px 0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid #e3e3dc;border-radius:12px;padding:12px;min-height:48px;font-size:16px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--green)}
+.fb{display:none;margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.fb.yes{background:var(--light)}.fb.no{background:#fdecea}
+.card:has(.ok input:checked) .fb.yes{display:block}
+.card:has(.no input:checked) .fb.no{display:block}
+.card:has(input:checked) .opt{pointer-events:none}
+.card:has(input:checked) .ok{border-color:var(--green);background:var(--light)}
+.no:has(input:checked){border-color:var(--red);background:#fdecea}
+.opt input:checked{counter-increment:answered}
+.ok input:checked{counter-increment:score answered}
+.score{font-size:40px;font-weight:800;text-align:center;color:var(--green-d);margin:8px 0 0}
+.score::before{content:counter(score) "/12"}
+.done{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 14px}
+.done::before{content:"Você respondeu " counter(answered) " de 12"}
+.tip{background:var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0;line-height:1.5}
+.ask{font-size:16px;font-weight:600;margin:16px 0 4px}.inst{font-size:13px;color:var(--muted);margin:0 0 10px}
+.btns{display:grid;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font-size:17px;font-weight:600;padding:14px;border-radius:12px;border:0;background:var(--green);color:#fff;min-height:52px}
+.js-only{display:none}.js .js-only{display:block}.js .nojs{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+</style></head>
+<body><form class="wrap" onsubmit="return false">
+<header><span class="tag">ROADMAP B1 · 3A · BUCKET LISTS</span><span class="lt">LT</span></header>
+<h1>Hi, Samuel! Let's review.</h1>
+<p class="sub"><b>Quiz teste.</b> Present perfect x past simple e vocabulário de experiências. 12 perguntas, uns 5 minutos, com 2 de revisão da Unit 2. Toque na resposta: a correção aparece na hora.</p>
+<section class="card" data-id="Q1" data-tag="have you ever + particípio">
+<span class="num">Q1</span>
+<p class="q">Have you ever ___ part in a race?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q0" value="0" data-ok="0"><span>took</span></label><label class="opt ok"><input type="radio" name="q0" value="1" data-ok="1"><span>taken</span></label><label class="opt no"><input type="radio" name="q0" value="2" data-ok="0"><span>take</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Have + particípio: take, took, taken.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: taken. Have + particípio: take, took, taken.</div>
+</section>
+<section class="card" data-id="Q2" data-tag="present perfect x past simple">
+<span class="num">Q2</span>
+<p class="q">I ___ to Toronto for two weeks in January.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q1" value="0" data-ok="1"><span>went</span></label><label class="opt no"><input type="radio" name="q1" value="1" data-ok="0"><span>have been</span></label><label class="opt no"><input type="radio" name="q1" value="2" data-ok="0"><span>have gone</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> In January diz quando foi: past simple.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: went. In January diz quando foi: past simple.</div>
+</section>
+<section class="card" data-id="Q3" data-tag="present perfect x past simple">
+<span class="num">Q3</span>
+<p class="q">A: Have you ever visited New York?<br>B: Yes, I have.<br>A: When ___ there?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q2" value="0" data-ok="0"><span>have you last been</span></label><label class="opt no"><input type="radio" name="q2" value="1" data-ok="0"><span>you last went</span></label><label class="opt ok"><input type="radio" name="q2" value="2" data-ok="1"><span>did you last go</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> When pergunta o momento exato: past simple, com did + verbo na forma base.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: did you last go. When pergunta o momento exato: past simple, com did + verbo na forma base.</div>
+</section>
+<section class="card" data-id="Q4" data-tag="never x ever">
+<span class="num">Q4</span>
+<p class="q">I've ___ lived abroad, but I'd love to.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q3" value="0" data-ok="0"><span>ever</span></label><label class="opt ok"><input type="radio" name="q3" value="1" data-ok="1"><span>never</span></label><label class="opt no"><input type="radio" name="q3" value="2" data-ok="0"><span>yet</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> &#x27;Nunca morei&#x27; = I&#x27;ve never lived. Ever aparece na pergunta: Have you ever...?</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: never. &#x27;Nunca morei&#x27; = I&#x27;ve never lived. Ever aparece na pergunta: Have you ever...?</div>
+</section>
+<section class="card" data-id="Q5" data-tag="for x since">
+<span class="num">Q5</span>
+<p class="q">I haven't been to the UK ___ 2015.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q4" value="0" data-ok="1"><span>since</span></label><label class="opt no"><input type="radio" name="q4" value="1" data-ok="0"><span>for</span></label><label class="opt no"><input type="radio" name="q4" value="2" data-ok="0"><span>from</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> 2015 é o ponto de partida: since. For é pra período: for ten years.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: since. 2015 é o ponto de partida: since. For é pra período: for ten years.</div>
+</section>
+<section class="card" data-id="Q6" data-tag="present perfect com duração">
+<span class="num">Q6</span>
+<p class="q">Alex ___ here for ten years, and he still loves his job.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q5" value="0" data-ok="0"><span>works</span></label><label class="opt no"><input type="radio" name="q5" value="1" data-ok="0"><span>is working</span></label><label class="opt ok"><input type="radio" name="q5" value="2" data-ok="1"><span>has worked</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> &#x27;Trabalha aqui há dez anos&#x27;: em português é presente, em inglês é present perfect.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: has worked. &#x27;Trabalha aqui há dez anos&#x27;: em português é presente, em inglês é present perfect.</div>
+</section>
+<section class="card" data-id="Q7" data-tag="yet x already x still">
+<span class="num">Q7</span>
+<p class="q">They haven't finished the report ___.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q6" value="0" data-ok="1"><span>yet</span></label><label class="opt no"><input type="radio" name="q6" value="1" data-ok="0"><span>still</span></label><label class="opt no"><input type="radio" name="q6" value="2" data-ok="0"><span>never</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> &#x27;Ainda não&#x27; no fim da frase negativa: yet. Still viria antes: They still haven&#x27;t finished.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: yet. &#x27;Ainda não&#x27; no fim da frase negativa: yet. Still viria antes: They still haven&#x27;t finished.</div>
+</section>
+<section class="card" data-id="Q8" data-tag="raise x rise">
+<span class="num">Q8</span>
+<p class="q">Luca ran a marathon to ___ money for charity.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q7" value="0" data-ok="0"><span>rise</span></label><label class="opt ok"><input type="radio" name="q7" value="1" data-ok="1"><span>raise</span></label><label class="opt no"><input type="radio" name="q7" value="2" data-ok="0"><span>lift</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Arrecadar dinheiro = raise money.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: raise. Arrecadar dinheiro = raise money.</div>
+</section>
+<section class="card" data-id="Q9" data-tag="take up">
+<span class="num">Q9</span>
+<p class="q">I want to get fit, so I'm going to ___ a new sport.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q8" value="0" data-ok="0"><span>take off</span></label><label class="opt no"><input type="radio" name="q8" value="1" data-ok="0"><span>take part</span></label><label class="opt ok"><input type="radio" name="q8" value="2" data-ok="1"><span>take up</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Começar um esporte ou hobby = take up. Take part precisa de in: take part in a race.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: take up. Começar um esporte ou hobby = take up. Take part precisa de in: take part in a race.</div>
+</section>
+<section class="card" data-id="Q10" data-tag="apply for">
+<span class="num">Q10</span>
+<p class="q">She has just applied ___ a job in Canada.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q9" value="0" data-ok="1"><span>for</span></label><label class="opt no"><input type="radio" name="q9" value="1" data-ok="0"><span>to</span></label><label class="opt no"><input type="radio" name="q9" value="2" data-ok="0"><span>in</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Candidatar-se a uma vaga = apply for a job.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: for. Candidatar-se a uma vaga = apply for a job.</div>
+</section>
+<section class="card" data-id="Q11" data-tag="used to">
+<span class="num">Q11 · revisão 2B</span>
+<p class="q">I ___ chess at university, but I don't play anymore.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q10" value="0" data-ok="0"><span>use to play</span></label><label class="opt ok"><input type="radio" name="q10" value="1" data-ok="1"><span>used to play</span></label><label class="opt no"><input type="radio" name="q10" value="2" data-ok="0"><span>was used to play</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Hábito do passado que acabou: used to + verbo na forma base.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: used to play. Hábito do passado que acabou: used to + verbo na forma base.</div>
+</section>
+<section class="card" data-id="Q12" data-tag="past simple x past continuous">
+<span class="num">Q12 · revisão 2A</span>
+<p class="q">I saw an accident while I ___ to work.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q11" value="0" data-ok="0"><span>am driving</span></label><label class="opt no"><input type="radio" name="q11" value="1" data-ok="0"><span>have driven</span></label><label class="opt ok"><input type="radio" name="q11" value="2" data-ok="1"><span>was driving</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Ação em andamento, interrompida por outra: was/were + -ing.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: was driving. Ação em andamento, interrompida por outra: was/were + -ing.</div>
+</section>
+<section class="card"><span class="sec">Your score</span>
+<p class="score"></p><p class="done"></p>
+<div class="tip"><b>TIP</b> Experiência sem dizer quando → <i>I've been to India</i> · Momento definido no passado → <i>I went in January</i> · Começou no passado e continua → present perfect com <i>for</i> (período) ou <i>since</i> (ponto de partida).<br><b>UK x US</b> Com <i>just, already</i> e <i>yet</i>, o livro (britânico) usa present perfect: <i>I've just eaten</i>. No inglês americano você também ouve o past simple: <i>I just ate</i>. Os dois estão certos.</div>
+<p class="ask">Manda o resultado pro teacher</p>
+<p class="inst js-only">Toque no botão: abre o WhatsApp com sua nota e as questões que você errou.</p>
+<a class="btn js-only" id="send" href="#">Enviar resultado</a>
+<p class="inst nojs">Toque numa opção, escreva sua nota e as questões que errou, e envie.</p>
+<div class="btns nojs"><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%203A%20%28B1%29%21%20Foi%20tranquilo.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi tranquilo</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%203A%20%28B1%29%21%20Foi%20mais%20ou%20menos.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi mais ou menos</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%203A%20%28B1%29%21%20Foi%20dif%C3%ADcil.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi difícil</a></div>
+</section>
+<footer>LT · English with Luan</footer>
+</form>
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('send').addEventListener('click',function(ev){
+  ev.preventDefault();
+  var cards=document.querySelectorAll('.card[data-id]'),ok=0,wrong=[],blank=[];
+  cards.forEach(function(c){var s=c.querySelector('input:checked');
+    if(!s){blank.push(c.dataset.id);return;}
+    if(s.dataset.ok==='1'){ok++;}else{wrong.push(c.dataset.id+' ('+c.dataset.tag+'; marquei "'+s.parentNode.innerText.trim()+'")');}});
+  var t='Teacher, fiz o quiz da 3A (B1)!\nNota: '+ok+'/12';
+  t+= wrong.length? '\nErrei: '+wrong.join(', ') : '\nNão errei nenhuma!';
+  if(blank.length) t+='\nNão respondi: '+blank.join(', ');
+  window.location.href='https://wa.me/5514996156525?text='+encodeURIComponent(t);
+});
+</script>
+</body></html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Containers - Luan</title><style>
+:root{--bg:#FDFDFA;--green:#2F904D;--green-d:#1f6b37;--yellow:#F8F5BE;--light:#E6F4EA;--muted:#6b6b6b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Poppins,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1d;counter-reset:score answered}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tag{font-size:11px;letter-spacing:.06em;color:var(--green-d);font-weight:700}
+.lt{background:var(--green);color:#fff;font-weight:800;border-radius:8px;padding:4px 8px;font-size:13px}
+h1{font-size:24px;margin:6px 0 4px}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e6e6e0;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.num,.sec{display:inline-block;background:var(--light);color:var(--green-d);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+.q{font-size:17px;line-height:1.45;margin:10px 0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid #e3e3dc;border-radius:12px;padding:12px;min-height:48px;font-size:16px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--green)}
+.fb{display:none;margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.fb.yes{background:var(--light)}.fb.no{background:#fdecea}
+.card:has(.ok input:checked) .fb.yes{display:block}
+.card:has(.no input:checked) .fb.no{display:block}
+.card:has(input:checked) .opt{pointer-events:none}
+.card:has(input:checked) .ok{border-color:var(--green);background:var(--light)}
+.no:has(input:checked){border-color:var(--red);background:#fdecea}
+.opt input:checked{counter-increment:answered}
+.ok input:checked{counter-increment:score answered}
+.score{font-size:40px;font-weight:800;text-align:center;color:var(--green-d);margin:8px 0 0}
+.score::before{content:counter(score) "/13"}
+.done{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 14px}
+.done::before{content:"Você respondeu " counter(answered) " de 13"}
+.tip{background:var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0;line-height:1.5}
+.ask{font-size:16px;font-weight:600;margin:16px 0 4px}.inst{font-size:13px;color:var(--muted);margin:0 0 10px}
+.btns{display:grid;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font-size:17px;font-weight:600;padding:14px;border-radius:12px;border:0;background:var(--green);color:#fff;min-height:52px}
+.js-only{display:none}.js .js-only{display:block}.js .nojs{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+</style></head>
+<body><form class="wrap" onsubmit="return false">
+<header><span class="tag">A2 · Containers · A CUP OF, A SLICE OF</span><span class="lt">LT</span></header>
+<h1>Hi, Luan! Let's practice.</h1>
+<p class="sub">9 perguntas de <b>a cup / a glass / a bottle / a slice + of</b> e 4 de trivia de procurement. Uns 6 minutos.</p>
+<section class="card" data-id="Q1" data-tag="cup of">
+<span class="num">Q1</span>
+<p class="q">I drink ______ coffee in the morning.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q0" value="0" data-ok="0"><span>a cup</span></label><label class="opt no"><input type="radio" name="q0" value="1" data-ok="0"><span>a slice of</span></label><label class="opt ok"><input type="radio" name="q0" value="2" data-ok="1"><span>a cup of</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> A cup of coffee = uma xícara de café. O of é obrigatório.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: a cup of. A cup of coffee = uma xícara de café. O of é obrigatório.</div>
+</section>
+<section class="card" data-id="Q2" data-tag="glass of">
+<span class="num">Q2</span>
+<p class="q">Can I have ______ orange juice, please?</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q1" value="0" data-ok="1"><span>a glass of</span></label><label class="opt no"><input type="radio" name="q1" value="1" data-ok="0"><span>a slice of</span></label><label class="opt no"><input type="radio" name="q1" value="2" data-ok="0"><span>a glass with</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> A glass of juice = um copo de suco. É of, não with.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: a glass of. A glass of juice = um copo de suco. É of, não with.</div>
+</section>
+<section class="card" data-id="Q3" data-tag="slice of">
+<span class="num">Q3</span>
+<p class="q">She wants ______ pizza.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q2" value="0" data-ok="0"><span>a bottle of</span></label><label class="opt no"><input type="radio" name="q2" value="1" data-ok="0"><span>a glass of</span></label><label class="opt ok"><input type="radio" name="q2" value="2" data-ok="1"><span>a slice of</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Slice = fatia: a slice of pizza, bread, cake, cheese.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: a slice of. Slice = fatia: a slice of pizza, bread, cake, cheese.</div>
+</section>
+<section class="card" data-id="Q4" data-tag="bottle of">
+<span class="num">Q4</span>
+<p class="q">We need ______ water for the meeting.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q3" value="0" data-ok="0"><span>two bottles</span></label><label class="opt ok"><input type="radio" name="q3" value="1" data-ok="1"><span>two bottles of</span></label><label class="opt no"><input type="radio" name="q3" value="2" data-ok="0"><span>two bottle of</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> O plural vai no recipiente: two bottles of water.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: two bottles of. O plural vai no recipiente: two bottles of water.</div>
+</section>
+<section class="card" data-id="Q5" data-tag="plural">
+<span class="num">Q5</span>
+<p class="q"><b>Três fatias de bolo</b></p>
+<div class="opts"><label class="opt no"><input type="radio" name="q4" value="0" data-ok="0"><span>three slices cake</span></label><label class="opt ok"><input type="radio" name="q4" value="1" data-ok="1"><span>three slices of cake</span></label><label class="opt no"><input type="radio" name="q4" value="2" data-ok="0"><span>three slice of cakes</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> O plural vai em slices. Cake fica no singular.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: three slices of cake. O plural vai em slices. Cake fica no singular.</div>
+</section>
+<section class="card" data-id="Q6" data-tag="cup x glass">
+<span class="num">Q6</span>
+<p class="q"><b>Uma xícara de chá e um copo de leite</b></p>
+<div class="opts"><label class="opt no"><input type="radio" name="q5" value="0" data-ok="0"><span>a cup tea and a glass milk</span></label><label class="opt ok"><input type="radio" name="q5" value="1" data-ok="1"><span>a cup of tea and a glass of milk</span></label><label class="opt no"><input type="radio" name="q5" value="2" data-ok="0"><span>a glass of tea and a cup of milk</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Cup = xícara. Glass = copo (de vidro).</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: a cup of tea and a glass of milk. Cup = xícara. Glass = copo (de vidro).</div>
+</section>
+<section class="card" data-id="Q7" data-tag="how many + recipiente">
+<span class="num">Q7</span>
+<p class="q">______ of coffee do you drink every day?</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q6" value="0" data-ok="1"><span>How many cups</span></label><label class="opt no"><input type="radio" name="q6" value="1" data-ok="0"><span>How many cup</span></label><label class="opt no"><input type="radio" name="q6" value="2" data-ok="0"><span>How much cups</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Coffee não se conta, mas cups sim: How many cups of coffee...?</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: How many cups. Coffee não se conta, mas cups sim: How many cups of coffee...?</div>
+</section>
+<section class="card" data-id="Q8" data-tag="how much x how many">
+<span class="num">Q8</span>
+<p class="q">______ water do you drink every day?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q7" value="0" data-ok="0"><span>How many</span></label><label class="opt ok"><input type="radio" name="q7" value="1" data-ok="1"><span>How much</span></label><label class="opt no"><input type="radio" name="q7" value="2" data-ok="0"><span>How many bottles</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Sem recipiente e sem of, water não se conta: How much water...?</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: How much. Sem recipiente e sem of, water não se conta: How much water...?</div>
+</section>
+<section class="card" data-id="Q9" data-tag="there are + recipiente">
+<span class="num">Q9</span>
+<p class="q">There ______ three bottles of juice on the table.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q8" value="0" data-ok="1"><span>are</span></label><label class="opt no"><input type="radio" name="q8" value="1" data-ok="0"><span>is</span></label><label class="opt no"><input type="radio" name="q8" value="2" data-ok="0"><span>have</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Three bottles é plural: there are.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: are. Three bottles é plural: there are.</div>
+</section>
+<section class="card" data-id="Q10" data-tag="trivia: PO">
+<span class="num">Q10 · procurement trivia</span>
+<p class="q">In procurement, what is a PO?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q9" value="0" data-ok="0"><span>a product owner</span></label><label class="opt no"><input type="radio" name="q9" value="1" data-ok="0"><span>a price offer</span></label><label class="opt ok"><input type="radio" name="q9" value="2" data-ok="1"><span>a purchase order</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> PO = purchase order, o pedido de compra.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: a purchase order. PO = purchase order, o pedido de compra.</div>
+</section>
+<section class="card" data-id="Q11" data-tag="trivia: RFQ">
+<span class="num">Q11 · procurement trivia</span>
+<p class="q">You want to know the price from three suppliers. What do you send?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q10" value="0" data-ok="0"><span>an invoice</span></label><label class="opt no"><input type="radio" name="q10" value="1" data-ok="0"><span>a receipt</span></label><label class="opt ok"><input type="radio" name="q10" value="2" data-ok="1"><span>an RFQ</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> RFQ = request for quotation, o pedido de cotação. Invoice = fatura. Receipt = recibo.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: an RFQ. RFQ = request for quotation, o pedido de cotação. Invoice = fatura. Receipt = recibo.</div>
+</section>
+<section class="card" data-id="Q12" data-tag="trivia: lead time">
+<span class="num">Q12 · procurement trivia</span>
+<p class="q">The supplier says: "The lead time is 10 days." What does it mean?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q11" value="0" data-ok="0"><span>The price is good for 10 days.</span></label><label class="opt ok"><input type="radio" name="q11" value="1" data-ok="1"><span>You wait 10 days for the order.</span></label><label class="opt no"><input type="radio" name="q11" value="2" data-ok="0"><span>You have 10 days to pay.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Lead time = o prazo entre fazer o pedido e receber.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: You wait 10 days for the order.. Lead time = o prazo entre fazer o pedido e receber.</div>
+</section>
+<section class="card" data-id="Q13" data-tag="trivia: container">
+<span class="num">Q13 · procurement trivia</span>
+<p class="q">A different container! The first modern container ship trip in the U.S. was in...</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q12" value="0" data-ok="1"><span>1956</span></label><label class="opt no"><input type="radio" name="q12" value="1" data-ok="0"><span>1996</span></label><label class="opt no"><input type="radio" name="q12" value="2" data-ok="0"><span>1856</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Em 1956, o Ideal X levou 58 contêineres de Newark a Houston. A ideia foi de Malcom McLean, dono de uma empresa de caminhões.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: 1956. Em 1956, o Ideal X levou 58 contêineres de Newark a Houston. A ideia foi de Malcom McLean, dono de uma empresa de caminhões.</div>
+</section>
+<section class="card"><span class="sec">Your score</span>
+<p class="score"></p><p class="done"></p>
+<div class="tip"><b>a cup of</b> coffee, <b>a glass of</b> juice, <b>a bottle of</b> water, <b>a slice of</b> pizza.<br>Plural no recipiente: <b>two bottles of water</b>.<br><b>How much</b> water? <b>How many bottles of</b> water?<br>Procurement: <b>PO</b>, <b>RFQ</b>, <b>supplier</b>, <b>lead time</b>.</div>
+<p class="ask">Manda o resultado pro teacher</p>
+<p class="inst js-only">Toque no botão: abre o WhatsApp com sua nota e as questões que você errou.</p>
+<a class="btn js-only" id="send" href="#">Enviar resultado</a>
+<p class="inst nojs">Toque numa opção, escreva sua nota e as questões que errou, e envie.</p>
+<div class="btns nojs"><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20Containers%20%28A2%29%21%20Foi%20tranquilo.%0AMinha%20nota%3A%20__%2F13%0AErrei%20as%20quest%C3%B5es%3A%20">Foi tranquilo</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20Containers%20%28A2%29%21%20Foi%20mais%20ou%20menos.%0AMinha%20nota%3A%20__%2F13%0AErrei%20as%20quest%C3%B5es%3A%20">Foi mais ou menos</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20Containers%20%28A2%29%21%20Foi%20dif%C3%ADcil.%0AMinha%20nota%3A%20__%2F13%0AErrei%20as%20quest%C3%B5es%3A%20">Foi difícil</a></div>
+</section>
+<footer>LT · English with Luan</footer>
+</form>
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('send').addEventListener('click',function(ev){
+  ev.preventDefault();
+  var cards=document.querySelectorAll('.card[data-id]'),ok=0,wrong=[],blank=[];
+  cards.forEach(function(c){var s=c.querySelector('input:checked');
+    if(!s){blank.push(c.dataset.id);return;}
+    if(s.dataset.ok==='1'){ok++;}else{wrong.push(c.dataset.id+' ('+c.dataset.tag+'; marquei "'+s.parentNode.innerText.trim()+'")');}});
+  var t='Teacher, fiz o quiz de Containers (A2)!\nNota: '+ok+'/13';
+  t+= wrong.length? '\nErrei: '+wrong.join(', ') : '\nNão errei nenhuma!';
+  if(blank.length) t+='\nNão respondi: '+blank.join(', ');
+  window.location.href='https://wa.me/5514996156525?text='+encodeURIComponent(t);
+});
+</script>
+</body></html>

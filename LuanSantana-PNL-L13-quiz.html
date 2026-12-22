@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz L13 - Luan</title><style>
+:root{--bg:#FDFDFA;--green:#2F904D;--green-d:#1f6b37;--yellow:#F8F5BE;--light:#E6F4EA;--muted:#6b6b6b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Poppins,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1d;counter-reset:score answered}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tag{font-size:11px;letter-spacing:.06em;color:var(--green-d);font-weight:700}
+.lt{background:var(--green);color:#fff;font-weight:800;border-radius:8px;padding:4px 8px;font-size:13px}
+h1{font-size:24px;margin:6px 0 4px}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e6e6e0;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.num,.sec{display:inline-block;background:var(--light);color:var(--green-d);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+.q{font-size:17px;line-height:1.45;margin:10px 0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid #e3e3dc;border-radius:12px;padding:12px;min-height:48px;font-size:16px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--green)}
+.fb{display:none;margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.fb.yes{background:var(--light)}.fb.no{background:#fdecea}
+.card:has(.ok input:checked) .fb.yes{display:block}
+.card:has(.no input:checked) .fb.no{display:block}
+.card:has(input:checked) .opt{pointer-events:none}
+.card:has(input:checked) .ok{border-color:var(--green);background:var(--light)}
+.no:has(input:checked){border-color:var(--red);background:#fdecea}
+.opt input:checked{counter-increment:answered}
+.ok input:checked{counter-increment:score answered}
+.score{font-size:40px;font-weight:800;text-align:center;color:var(--green-d);margin:8px 0 0}
+.score::before{content:counter(score) "/12"}
+.done{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 14px}
+.done::before{content:"Você respondeu " counter(answered) " de 12"}
+.tip{background:var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0;line-height:1.5}
+.ask{font-size:16px;font-weight:600;margin:16px 0 4px}.inst{font-size:13px;color:var(--muted);margin:0 0 10px}
+.btns{display:grid;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font-size:17px;font-weight:600;padding:14px;border-radius:12px;border:0;background:var(--green);color:#fff;min-height:52px}
+.js-only{display:none}.js .js-only{display:block}.js .nojs{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+</style></head>
+<body><form class="wrap" onsubmit="return false">
+<header><span class="tag">PNL · L13 · I HAVE, I NEED</span><span class="lt">LT</span></header>
+<h1>Hi, Luan! Let's review.</h1>
+<p class="sub">Quiz teste da Lesson 13. São 12 perguntas, uns 5 minutos.</p>
+<section class="card" data-id="Q1" data-tag="need sem of">
+<span class="num">Q1</span>
+<p class="q">I need ______ for work.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q0" value="0" data-ok="0"><span>of a laptop</span></label><label class="opt no"><input type="radio" name="q0" value="1" data-ok="0"><span>laptop</span></label><label class="opt ok"><input type="radio" name="q0" value="2" data-ok="1"><span>a laptop</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Need já quer dizer precisar de: sem of. E o objeto leva a: a laptop.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: a laptop. Need já quer dizer precisar de: sem of. E o objeto leva a: a laptop.</div>
+</section>
+<section class="card" data-id="Q2" data-tag="have x need">
+<span class="num">Q2</span>
+<p class="q">Você está sem caneta. O que você diz?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q1" value="0" data-ok="0"><span>I don&#x27;t need a pen.</span></label><label class="opt ok"><input type="radio" name="q1" value="1" data-ok="1"><span>I need a pen.</span></label><label class="opt no"><input type="radio" name="q1" value="2" data-ok="0"><span>I have a pen.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Need = precisar. Have = ter.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: I need a pen.. Need = precisar. Have = ter.</div>
+</section>
+<section class="card" data-id="Q3" data-tag="don&#x27;t have">
+<span class="num">Q3</span>
+<p class="q">I ______ a tablet.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q2" value="0" data-ok="1"><span>don&#x27;t have</span></label><label class="opt no"><input type="radio" name="q2" value="1" data-ok="0"><span>no have</span></label><label class="opt no"><input type="radio" name="q2" value="2" data-ok="0"><span>not have</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Negativa com I: don&#x27;t + verbo.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: don&#x27;t have. Negativa com I: don&#x27;t + verbo.</div>
+</section>
+<section class="card" data-id="Q4" data-tag="don&#x27;t need">
+<span class="num">Q4</span>
+<p class="q"><b>Nós não precisamos de uma cadeira.</b></p>
+<div class="opts"><label class="opt no"><input type="radio" name="q3" value="0" data-ok="0"><span>We don&#x27;t need of a chair.</span></label><label class="opt ok"><input type="radio" name="q3" value="1" data-ok="1"><span>We don&#x27;t need a chair.</span></label><label class="opt no"><input type="radio" name="q3" value="2" data-ok="0"><span>We not need a chair.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> We don&#x27;t need + a chair, sem of.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: We don&#x27;t need a chair.. We don&#x27;t need + a chair, sem of.</div>
+</section>
+<section class="card" data-id="Q5" data-tag="Do you have">
+<span class="num">Q5</span>
+<p class="q">______ a phone for work?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q4" value="0" data-ok="0"><span>Are you have</span></label><label class="opt no"><input type="radio" name="q4" value="1" data-ok="0"><span>You do have</span></label><label class="opt ok"><input type="radio" name="q4" value="2" data-ok="1"><span>Do you have</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Pergunta com you: Do you + verbo.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: Do you have. Pergunta com you: Do you + verbo.</div>
+</section>
+<section class="card" data-id="Q6" data-tag="resposta curta">
+<span class="num">Q6</span>
+<p class="q">Do you have a meeting in the afternoon?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q5" value="0" data-ok="0"><span>Yes, I have.</span></label><label class="opt ok"><input type="radio" name="q5" value="1" data-ok="1"><span>Yes, I do.</span></label><label class="opt no"><input type="radio" name="q5" value="2" data-ok="0"><span>Yes, I am.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Pergunta com Do, resposta com do: Yes, I do. / No, I don&#x27;t.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: Yes, I do.. Pergunta com Do, resposta com do: Yes, I do. / No, I don&#x27;t.</div>
+</section>
+<section class="card" data-id="Q7" data-tag="What do you need">
+<span class="num">Q7</span>
+<p class="q"><b>Do que você precisa?</b></p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q6" value="0" data-ok="1"><span>What do you need?</span></label><label class="opt no"><input type="radio" name="q6" value="1" data-ok="0"><span>Of what do you need?</span></label><label class="opt no"><input type="radio" name="q6" value="2" data-ok="0"><span>What you need?</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> What + do you + need, sem of.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: What do you need?. What + do you + need, sem of.</div>
+</section>
+<section class="card" data-id="Q8" data-tag="notebook x laptop">
+<span class="num">Q8</span>
+<p class="q"><b>Eu tenho um caderno.</b></p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q7" value="0" data-ok="1"><span>I have a notebook.</span></label><label class="opt no"><input type="radio" name="q7" value="1" data-ok="0"><span>I have a desk.</span></label><label class="opt no"><input type="radio" name="q7" value="2" data-ok="0"><span>I have a laptop.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Notebook em inglês é caderno. O computador é laptop.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: I have a notebook.. Notebook em inglês é caderno. O computador é laptop.</div>
+</section>
+<section class="card" data-id="Q9" data-tag="Do they have">
+<span class="num">Q9</span>
+<p class="q">______ a meeting in the Snoopy room?</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q8" value="0" data-ok="1"><span>Do they have</span></label><label class="opt no"><input type="radio" name="q8" value="1" data-ok="0"><span>They do have</span></label><label class="opt no"><input type="radio" name="q8" value="2" data-ok="0"><span>Are they have</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Pergunta com they também começa com Do.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: Do they have. Pergunta com they também começa com Do.</div>
+</section>
+<section class="card" data-id="Q10" data-tag="boss x co-worker">
+<span class="num">Q10</span>
+<p class="q"><b>Eu vou para o trabalho com meu colega de trabalho.</b></p>
+<div class="opts"><label class="opt no"><input type="radio" name="q9" value="0" data-ok="0"><span>I go to work with my boss.</span></label><label class="opt no"><input type="radio" name="q9" value="1" data-ok="0"><span>I go to work with my classmate.</span></label><label class="opt ok"><input type="radio" name="q9" value="2" data-ok="1"><span>I go to work with my co-worker.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Co-worker = colega de trabalho. Boss = chefe. Classmate = colega de turma.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: I go to work with my co-worker.. Co-worker = colega de trabalho. Boss = chefe. Classmate = colega de turma.</div>
+</section>
+<section class="card" data-id="Q11" data-tag="go home">
+<span class="num">Q11 · revisão L11</span>
+<p class="q">I go ______ at night.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q10" value="0" data-ok="0"><span>to home</span></label><label class="opt no"><input type="radio" name="q10" value="1" data-ok="0"><span>at home</span></label><label class="opt ok"><input type="radio" name="q10" value="2" data-ok="1"><span>home</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Go home vai sem to. É a exceção: go to work, go to school, go home.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: home. Go home vai sem to. É a exceção: go to work, go to school, go home.</div>
+</section>
+<section class="card" data-id="Q12" data-tag="where do they">
+<span class="num">Q12 · revisão L11</span>
+<p class="q">______ your parents live?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q11" value="0" data-ok="0"><span>Where are</span></label><label class="opt ok"><input type="radio" name="q11" value="1" data-ok="1"><span>Where do</span></label><label class="opt no"><input type="radio" name="q11" value="2" data-ok="0"><span>Where</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Where + do + pessoa + verbo: Where do your parents live?</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: Where do. Where + do + pessoa + verbo: Where do your parents live?</div>
+</section>
+<section class="card"><span class="sec">Your score</span>
+<p class="score"></p><p class="done"></p>
+<div class="tip"><b>I have</b> a laptop. <b>I need</b> a pen, sem of.<br><b>I don't have / I don't need.</b><br><b>Do you have</b> a pen? Yes, I do. / No, I don't.<br><b>notebook</b> = caderno, <b>laptop</b> = computador.</div>
+<p class="ask">Manda o resultado pro teacher</p>
+<p class="inst js-only">Toque no botão: abre o WhatsApp com sua nota e as questões que você errou.</p>
+<a class="btn js-only" id="send" href="#">Enviar resultado</a>
+<p class="inst nojs">Toque numa opção, escreva sua nota e as questões que errou, e envie.</p>
+<div class="btns nojs"><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20L13%20%28PNL%29%21%20Foi%20tranquilo.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi tranquilo</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20L13%20%28PNL%29%21%20Foi%20mais%20ou%20menos.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi mais ou menos</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20L13%20%28PNL%29%21%20Foi%20dif%C3%ADcil.%0AMinha%20nota%3A%20__%2F12%0AErrei%20as%20quest%C3%B5es%3A%20">Foi difícil</a></div>
+</section>
+<footer>LT · English with Luan</footer>
+</form>
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('send').addEventListener('click',function(ev){
+  ev.preventDefault();
+  var cards=document.querySelectorAll('.card[data-id]'),ok=0,wrong=[],blank=[];
+  cards.forEach(function(c){var s=c.querySelector('input:checked');
+    if(!s){blank.push(c.dataset.id);return;}
+    if(s.dataset.ok==='1'){ok++;}else{wrong.push(c.dataset.id+' ('+c.dataset.tag+'; marquei "'+s.parentNode.innerText.trim()+'")');}});
+  var t='Teacher, fiz o quiz da L13 (PNL)!\nNota: '+ok+'/12';
+  t+= wrong.length? '\nErrei: '+wrong.join(', ') : '\nNão errei nenhuma!';
+  if(blank.length) t+='\nNão respondi: '+blank.join(', ');
+  window.location.href='https://wa.me/5514996156525?text='+encodeURIComponent(t);
+});
+</script>
+</body></html>

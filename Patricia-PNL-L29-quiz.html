@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz L29 - Patricia</title><style>
+:root{--bg:#FDFDFA;--green:#2F904D;--green-d:#1f6b37;--yellow:#F8F5BE;--light:#E6F4EA;--muted:#6b6b6b;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Poppins,-apple-system,Segoe UI,Roboto,sans-serif;color:#1d1d1d;counter-reset:score answered}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tag{font-size:11px;letter-spacing:.06em;color:var(--green-d);font-weight:700}
+.lt{background:var(--green);color:#fff;font-weight:800;border-radius:8px;padding:4px 8px;font-size:13px}
+h1{font-size:24px;margin:6px 0 4px}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+.card{background:#fff;border:1px solid #e6e6e0;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.num,.sec{display:inline-block;background:var(--light);color:var(--green-d);font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+.q{font-size:17px;line-height:1.45;margin:10px 0}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid #e3e3dc;border-radius:12px;padding:12px;min-height:48px;font-size:16px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--green)}
+.fb{display:none;margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.45}
+.fb.yes{background:var(--light)}.fb.no{background:#fdecea}
+.card:has(.ok input:checked) .fb.yes{display:block}
+.card:has(.no input:checked) .fb.no{display:block}
+.card:has(input:checked) .opt{pointer-events:none}
+.card:has(input:checked) .ok{border-color:var(--green);background:var(--light)}
+.no:has(input:checked){border-color:var(--red);background:#fdecea}
+.opt input:checked{counter-increment:answered}
+.ok input:checked{counter-increment:score answered}
+.score{font-size:40px;font-weight:800;text-align:center;color:var(--green-d);margin:8px 0 0}
+.score::before{content:counter(score) "/10"}
+.done{text-align:center;color:var(--muted);font-size:14px;margin:2px 0 14px}
+.done::before{content:"Você respondeu " counter(answered) " de 10"}
+.tip{background:var(--yellow);border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0;line-height:1.5}
+.ask{font-size:16px;font-weight:600;margin:16px 0 4px}.inst{font-size:13px;color:var(--muted);margin:0 0 10px}
+.btns{display:grid;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;font-size:17px;font-weight:600;padding:14px;border-radius:12px;border:0;background:var(--green);color:#fff;min-height:52px}
+.js-only{display:none}.js .js-only{display:block}.js .nojs{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+</style></head>
+<body><form class="wrap" onsubmit="return false">
+<header><span class="tag">PNL · L29 · I DRIVE, I WALK</span><span class="lt">LT</span></header>
+<h1>Hi, Patricia! Let's review.</h1>
+<p class="sub">Quiz teste da Lesson 29 com frases do seu dia a dia (compras). São 10 perguntas, uns 5 minutos.</p>
+<section class="card" data-id="Q1" data-tag="by x on foot">
+<span class="num">Q1</span>
+<p class="q">The supplier goes to the company ______ train.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q0" value="0" data-ok="0"><span>on</span></label><label class="opt no"><input type="radio" name="q0" value="1" data-ok="0"><span>with</span></label><label class="opt ok"><input type="radio" name="q0" value="2" data-ok="1"><span>by</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Supplier = fornecedor. Transporte: by, sem the e sem my: by car, by bus.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: by. Supplier = fornecedor. Transporte: by, sem the e sem my: by car, by bus.</div>
+</section>
+<section class="card" data-id="Q2" data-tag="by x on foot">
+<span class="num">Q2</span>
+<p class="q">I go to work ______ foot.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q1" value="0" data-ok="0"><span>with</span></label><label class="opt no"><input type="radio" name="q1" value="1" data-ok="0"><span>by</span></label><label class="opt ok"><input type="radio" name="q1" value="2" data-ok="1"><span>on</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> A pé é on foot. É o único com on.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: on. A pé é on foot. É o único com on.</div>
+</section>
+<section class="card" data-id="Q3" data-tag="-s no he/she">
+<span class="num">Q3</span>
+<p class="q">My manager ______ to work.</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q2" value="0" data-ok="1"><span>drives</span></label><label class="opt no"><input type="radio" name="q2" value="1" data-ok="0"><span>drive</span></label><label class="opt no"><input type="radio" name="q2" value="2" data-ok="0"><span>is drive</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Com he, she ou uma pessoa só, o verbo ganha -s: drives.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: drives. Com he, she ou uma pessoa só, o verbo ganha -s: drives.</div>
+</section>
+<section class="card" data-id="Q4" data-tag="doesn&#x27;t + verbo">
+<span class="num">Q4</span>
+<p class="q">The supplier ______. He goes by bus.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q3" value="0" data-ok="0"><span>don&#x27;t drive</span></label><label class="opt no"><input type="radio" name="q3" value="1" data-ok="0"><span>doesn&#x27;t drives</span></label><label class="opt ok"><input type="radio" name="q3" value="2" data-ok="1"><span>doesn&#x27;t drive</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Com he é doesn&#x27;t, e depois dele o verbo fica sem -s: drive.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: doesn&#x27;t drive. Com he é doesn&#x27;t, e depois dele o verbo fica sem -s: drive.</div>
+</section>
+<section class="card" data-id="Q5" data-tag="How does he go">
+<span class="num">Q5</span>
+<p class="q">______ to the company?</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q4" value="0" data-ok="1"><span>How does the supplier go</span></label><label class="opt no"><input type="radio" name="q4" value="1" data-ok="0"><span>How the supplier goes</span></label><label class="opt no"><input type="radio" name="q4" value="2" data-ok="0"><span>How do the supplier go</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Uma pessoa só (the supplier): How does... e o verbo sem -s: go.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: How does the supplier go. Uma pessoa só (the supplier): How does... e o verbo sem -s: go.</div>
+</section>
+<section class="card" data-id="Q6" data-tag="Don&#x27;t + verbo">
+<span class="num">Q6</span>
+<p class="q">Conselho pra um fornecedor: <b>Não dirija à noite.</b></p>
+<div class="opts"><label class="opt no"><input type="radio" name="q5" value="0" data-ok="0"><span>No drive at night.</span></label><label class="opt ok"><input type="radio" name="q5" value="1" data-ok="1"><span>Don&#x27;t drive at night.</span></label><label class="opt no"><input type="radio" name="q5" value="2" data-ok="0"><span>You not drive at night.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Ordem ou conselho negativo: Don&#x27;t + verbo, sem you.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: Don&#x27;t drive at night.. Ordem ou conselho negativo: Don&#x27;t + verbo, sem you.</div>
+</section>
+<section class="card" data-id="Q7" data-tag="direções">
+<span class="num">Q7</span>
+<p class="q">O fornecedor quer chegar na empresa: <b>Siga em frente e vire à esquerda.</b></p>
+<div class="opts"><label class="opt no"><input type="radio" name="q6" value="0" data-ok="0"><span>Go straight and turn right.</span></label><label class="opt ok"><input type="radio" name="q6" value="1" data-ok="1"><span>Go straight and turn left.</span></label><label class="opt no"><input type="radio" name="q6" value="2" data-ok="0"><span>You go left and turn straight.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Go straight = siga em frente. Left = esquerda, right = direita.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: Go straight and turn left.. Go straight = siga em frente. Left = esquerda, right = direita.</div>
+</section>
+<section class="card" data-id="Q8" data-tag="endereço">
+<span class="num">Q8</span>
+<p class="q">What's your address?</p>
+<div class="opts"><label class="opt ok"><input type="radio" name="q7" value="0" data-ok="1"><span>Thirty Market Avenue.</span></label><label class="opt no"><input type="radio" name="q7" value="1" data-ok="0"><span>Market Avenue, thirty.</span></label><label class="opt no"><input type="radio" name="q7" value="2" data-ok="0"><span>Avenue Market thirty.</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Em inglês o número vem antes da rua: Thirty Market Avenue.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: Thirty Market Avenue.. Em inglês o número vem antes da rua: Thirty Market Avenue.</div>
+</section>
+<section class="card" data-id="Q9" data-tag="on + rua">
+<span class="num">Q9</span>
+<p class="q">The supplier lives ______ Market Avenue.</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q8" value="0" data-ok="0"><span>at</span></label><label class="opt ok"><input type="radio" name="q8" value="1" data-ok="1"><span>on</span></label><label class="opt no"><input type="radio" name="q8" value="2" data-ok="0"><span>in</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Com o nome da rua ou avenida: on.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: on. Com o nome da rua ou avenida: on.</div>
+</section>
+<section class="card" data-id="Q10" data-tag="how many x how much">
+<span class="num">Q10 · revisão L27</span>
+<p class="q">______ suppliers do you have?</p>
+<div class="opts"><label class="opt no"><input type="radio" name="q9" value="0" data-ok="0"><span>How much</span></label><label class="opt ok"><input type="radio" name="q9" value="1" data-ok="1"><span>How many</span></label><label class="opt no"><input type="radio" name="q9" value="2" data-ok="0"><span>How</span></label></div>
+<div class="fb yes"><b>Nice! ✔</b> Suppliers (fornecedores) dá pra contar: How many.</div>
+<div class="fb no"><b>Not quite ✘</b> Certo: How many. Suppliers (fornecedores) dá pra contar: How many.</div>
+</section>
+<section class="card"><span class="sec">Your score</span>
+<p class="score"></p><p class="done"></p>
+<div class="tip"><b>by</b> car, <b>by</b> bus, <b>by</b> train. A pé: <b>on foot</b>.<br>Ordem ou conselho, sem you: <b>Turn left. Don't drive at night.</b><br>Endereço: <b>Twelve Park Street</b>. I live <b>on</b> Park Street.</div>
+<p class="ask">Manda o resultado pro teacher</p>
+<p class="inst js-only">Toque no botão: abre o WhatsApp com sua nota e as questões que você errou.</p>
+<a class="btn js-only" id="send" href="#">Enviar resultado</a>
+<p class="inst nojs">Toque numa opção, escreva sua nota e as questões que errou, e envie.</p>
+<div class="btns nojs"><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20L29%20%28PNL%29%21%20Foi%20tranquilo.%0AMinha%20nota%3A%20__%2F10%0AErrei%20as%20quest%C3%B5es%3A%20">Foi tranquilo</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20L29%20%28PNL%29%21%20Foi%20mais%20ou%20menos.%0AMinha%20nota%3A%20__%2F10%0AErrei%20as%20quest%C3%B5es%3A%20">Foi mais ou menos</a><a class="btn" href="https://wa.me/5514996156525?text=Teacher%2C%20fiz%20o%20quiz%20da%20L29%20%28PNL%29%21%20Foi%20dif%C3%ADcil.%0AMinha%20nota%3A%20__%2F10%0AErrei%20as%20quest%C3%B5es%3A%20">Foi difícil</a></div>
+</section>
+<footer>LT · English with Luan</footer>
+</form>
+<script>
+document.documentElement.classList.add('js');
+document.getElementById('send').addEventListener('click',function(ev){
+  ev.preventDefault();
+  var cards=document.querySelectorAll('.card[data-id]'),ok=0,wrong=[],blank=[];
+  cards.forEach(function(c){var s=c.querySelector('input:checked');
+    if(!s){blank.push(c.dataset.id);return;}
+    if(s.dataset.ok==='1'){ok++;}else{wrong.push(c.dataset.id+' ('+c.dataset.tag+'; marquei "'+s.parentNode.innerText.trim()+'")');}});
+  var t='Teacher, fiz o quiz da L29 (PNL)!\nNota: '+ok+'/10';
+  t+= wrong.length? '\nErrei: '+wrong.join(', ') : '\nNão errei nenhuma!';
+  if(blank.length) t+='\nNão respondi: '+blank.join(', ');
+  window.location.href='https://wa.me/5514996156525?text='+encodeURIComponent(t);
+});
+</script>
+</body></html>
